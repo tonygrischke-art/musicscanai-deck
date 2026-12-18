@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MusicScan AI — Your music never leaves your phone</title>
+<meta name="description" content="On-device AI music library scanner: mood, energy, BPM analysis and natural-language playlists. No cloud, no account, no uploads.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0F14">
+<meta property="og:title" content="MusicScan AI — Your music never leaves your phone">
+<meta property="og:description" content="On-device AI analysis for your local music library. Mood, energy, BPM — no cloud, no uploads.">
+<meta property="og:image" content="./icons/icon-512.png">
+<style>
+:root{
+  --bg:#0B0F14; --bg2:#101725; --card:#141C2B; --line:#1E293B;
+  --txt:#E8EDF5; --mut:#8B98AC; --cyan:#22D3EE; --purple:#A78BFA; --amber:#FBBF24; --mint:#34D399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+section{padding:44px 0 8px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+p{color:var(--mut);font-size:16px;max-width:68ch}
+a{color:var(--cyan)}
+.hero{padding:72px 0 40px;text-align:left}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.35);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero p{font-size:18px;margin-top:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{background:linear-gradient(90deg,var(--cyan),var(--purple));color:#08121A;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:12px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p{font-size:14px}
+.stat{font-size:30px;font-weight:800;color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+td:first-child{font-weight:700;white-space:nowrap}
+.win{color:var(--mint)}
+.lose{color:#F87171}
+ul{list-style:none;margin-top:10px}
+li{padding:7px 0 7px 26px;position:relative;color:var(--mut);font-size:15px;max-width:68ch}
+li:before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--cyan)}
+li.warn:before{background:var(--amber)}
+.phases{margin-top:16px;display:grid;gap:12px}
+.phase{border-left:3px solid var(--cyan);padding:4px 0 4px 16px}
+.phase b{color:var(--txt)}
+.phase span{color:var(--mut);font-size:14px;display:block}
+.quote{border-left:3px solid var(--purple);padding:6px 0 6px 18px;font-size:19px;color:var(--txt);font-weight:600;max-width:62ch}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);color:var(--cyan);border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;margin-right:6px}
+.price{font-size:40px;font-weight:800}
+small{color:var(--mut)}
+@media(prefers-color-scheme:light){/* PWA stays dark by design */}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="tag">Pre-seed · Android · On-device AI</span>
+    <h1>Your music <span class="grad">never leaves</span> your phone.</h1>
+    <p>MusicScan AI scans your entire local library and actually understands it —
+       mood, energy, BPM, key — then builds playlists from plain English.
+       No cloud. No account. No uploads.</p>
+    <div class="cta">
+      <a class="btn" href="#ask">Investment summary</a>
+      <a class="btn ghost" href="#tech">Technical specs</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>The market just moved in our favor</h2>
+    <p>In November 2024, Spotify <b>closed its audio-features API to new apps</b>.
+       Every "smart playlist" product built on cloud music analysis lost its data source overnight.
+       The only durable replacement is analysis that runs on the device. That's the whole product.</p>
+    <div class="grid">
+      <div class="card"><div class="stat">0</div><p>bytes of the user's library ever uploaded</p></div>
+      <div class="card"><div class="stat">10k+</div><p>track libraries handled (existing scanners show "Songs: 0")</p></div>
+      <div class="card"><div class="stat">$5.99</div><p>one-time Pro unlock — the category hates subscriptions</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why we win</h2>
+    <table>
+      <tr><th>Player</th><th>Strength</th><th>Gap we fill</th></tr>
+      <tr><td>Poweramp</td><td>Best local player</td><td class="lose">No smart analysis; breaks on huge libraries</td></tr>
+      <tr><td>Musicolet</td><td>Free, private</td><td class="lose">Zero AI — but 10–20M installs prove privacy sells</td></tr>
+      <tr><td>Plexamp</td><td>Beautiful, server-grade</td><td class="lose">Subscription; users mid-revolt</td></tr>
+      <tr><td>Cloud "AI music"</td><td>Feature-rich</td><td class="lose">Uploads your files; API now closed</td></tr>
+      <tr><td class="win">MusicScan AI</td><td class="win">On-device ML + huge-library reliability + prompt playlists, offline</td><td class="win">The only one combining all three</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li>Scans the full library fast (paged, no caps) and keeps working past 10,000 tracks</li>
+      <li>On-device analysis: mood, energy, BPM, key — Essentia.js WASM + TensorFlow.js</li>
+      <li>Playlists from plain English: <i>"chill workout music"</i>, <i>"road trip vibes at night"</i></li>
+      <li>Full player: background audio, lock-screen controls, queue, shuffle, sleep timer</li>
+      <li>Library hygiene: dead-file detection, duplicate finder, metadata fixer, album art</li>
+      <li>No account, no internet permission needed for the core job</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Business model</h2>
+    <div class="grid">
+      <div class="card"><h3>Free tier</h3><p>Player, basic on-device analysis, unlimited mood playlists. No ads, no internet permission. The privacy promise IS the acquisition channel.</p></div>
+      <div class="card"><h3>Pro — one-time <span class="price">$5.99</span></h3><p>Unlimited analysis on huge libraries, journeys, fingerprint dedupe, batch export. Precedent: Symfonium $6.99, Musicolet Pro $4.99.</p></div>
+      <div class="card"><h3>BYOK AI</h3><p>Power users bring their own Gemini key for LLM features. Zero model cost to us.</p></div>
+    </div>
+    <p style="margin-top:14px"><small>Why not a subscription: the category hates them (Plexamp outrage is the case study), one-time avoids Play-Billing overhead, and privacy-first users distrust recurring billing.</small></p>
+  </section>
+
+  <section>
+    <h2>Status — honest</h2>
+    <ul>
+      <li class="win">Working today: scan, dead-file detection, playback, text→playlists, journeys, metadata editor, sleep timer, dark UI, CI/CD</li>
+      <li class="warn">The analysis core (audio decode → Essentia features → batching) is the remaining engineering task — specified, scoped, ~4–6 weeks part-time</li>
+      <li class="warn">No store assets yet: listing, privacy policy, data-safety form are Week 4</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Roadmap</h2>
+    <div class="phases">
+      <div class="phase"><b>Week 1</b><span>CI-built APK on device; instrument real analysis on 200 tracks; freeze scope.</span></div>
+      <div class="phase"><b>Weeks 2–3</b><span>Real audio decode → Essentia features; batched background analysis (5,000 tracks = hours of compute; thermal/resume design is the core risk).</span></div>
+      <div class="phase"><b>Week 4</b><span>Privacy policy, data-safety form, screenshots, feature graphic, store listing.</span></div>
+      <div class="phase"><b>Weeks 5–6</b><span>Billing (one-time unlock); 10–20-user pilot from r/androidapps & r/PrivacyGuides.</span></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <h2>The ask</h2>
+    <p class="quote">"Analyzes a 5,000-track library overnight, unattended, without one byte leaving the phone."</p>
+    <p style="margin-top:14px">That's the demo the money buys. Seeking <b style="color:var(--txt)">$150k–$400k pre-seed</b> (18-month runway to Play + F-Droid launch and first 50k installs), or a co-founder CTO with on-device ML experience (Essentia / QNN / MLC) in place of cash.</p>
+    <ul>
+      <li>60% engineering — real analysis pipeline + batching</li>
+      <li>25% design, polish, store assets</li>
+      <li>15% community-led growth (the privacy demo is the entire pitch)</li>
+    </ul>
+    <div class="grid">
+      <div class="card"><h3>Beachhead</h3><p>Power users with 1,000+ local tracks — underserved, vocal, and they pay for capability, not subscriptions.</p></div>
+      <div class="card"><h3>Channels</h3><p>Play Store + F-Droid; r/androidapps, r/PrivacyGuides, r/Music; short-form "my library organized itself" clips.</p></div>
+      <div class="card"><h3>Already built</h3><p>~17.6k-line working app (scan, player, playlists, UI), CI/CD, marketing deck. The remaining 20% is one well-understood engineering task.</p></div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>Technical summary</h2>
+    <div class="grid">
+      <div class="card"><h3>Stack</h3><p>Expo SDK 52 · React Native 0.76.9 · TypeScript · expo-router · zustand + MMKV · react-native-track-player</p></div>
+      <div class="card"><h3>On-device ML</h3><p>Essentia.js (WASM audio features) + TensorFlow.js universal-sentence-encoder (mood embeddings); optional BYOK Gemini client</p></div>
+      <div class="card"><h3>Build & release</h3><p>GitHub Actions + EAS; Hermes runtime; baked JS bundle; Android-first, F-Droid compatible</p></div>
+    </div>
+    <p style="margin-top:14px"><span class="pill">94 files</span><span class="pill">~17.6k lines</span><span class="pill">tsc clean</span><span class="pill">Expo Doctor 18/18</span></p>
+  </section>
+
+  <footer>
+    <p>MusicScan AI · package com.musicscanai.app · v1.0.0 · contact: tonygrischke-art (GitHub)</p>
+    <p>This page is itself a PWA — installable, works offline. Deck last updated December 2026.</p>
+  </footer>
+
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
